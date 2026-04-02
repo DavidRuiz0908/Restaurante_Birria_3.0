@@ -2,24 +2,43 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Categoria;
+use App\Models\Platillo;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Creamos la categoría principal (SIN descripción)
+        $categoriaPostres = Categoria::create([
+            'nombre' => 'Postres'
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $categoriaBebidas = Categoria::create([
+            'nombre' => 'Bebidas'
+        ]);
+
+        // 2. Agregamos los platillos al menú (SIN descripción)
+        Platillo::create([
+            'nombre' => 'Carlota Clásica',
+            'precio' => 45.00,
+            'disponible' => true,
+            'categoria_id' => $categoriaPostres->id
+        ]);
+
+        Platillo::create([
+            'nombre' => 'Carlota de Fresa',
+            'precio' => 55.00,
+            'disponible' => true,
+            'categoria_id' => $categoriaPostres->id
+        ]);
+
+        Platillo::create([
+            'nombre' => 'Agua Fresca del Día',
+            'precio' => 20.00,
+            'disponible' => true,
+            'categoria_id' => $categoriaBebidas->id
         ]);
     }
 }

@@ -1,6 +1,4 @@
-@extends('layouts.app')
-
-@section('content')
+<x-app-layout>
 <div class="container py-4">
     <h1 class="text-center mb-4">Resumen de la Cuenta</h1>
 
@@ -54,4 +52,4 @@
         </div>
     </div>
 </div>
-@endsection
+</x-app-layout>
