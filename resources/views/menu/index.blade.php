@@ -17,9 +17,23 @@
                     <div class="card h-100 shadow-sm">
                         <div class="card-body">
                             <h5 class="card-title">{{ $platillo->nombre }}</h5>
-                            <p class="card-text text-success fw-bold fs-5">${{ $platillo->precio }}</p>
+                            
+                            @if($platillo->descripcion)
+                                <p class="card-text text-muted small">{{ $platillo->descripcion }}</p>
+                            @endif
+
                             <form action="{{ url('/carrito/agregar/'.$platillo->id) }}" method="POST">
                                 @csrf
+                                
+                                @if($platillo->tipo_de_precio == 'abierto')
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" name="precio_personalizado" class="form-control" placeholder="Monto" required min="1" step="0.50">
+                                    </div>
+                                @else
+                                    <p class="card-text text-success fw-bold fs-5">${{ $platillo->precio }}</p>
+                                @endif
+
                                 <button type="submit" class="btn btn-outline-primary w-100">Agregar al Pedido</button>
                             </form>
                         </div>

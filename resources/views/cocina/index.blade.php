@@ -1,12 +1,20 @@
 <x-app-layout>
 <div class="container py-4">
-    <h1 class="text-center mb-4 text-danger fw-bold">🔥 Comandas Pendientes 🔥</h1>
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-danger fw-bold mb-0">🔥 Comandas Pendientes 🔥</h1>
+        
+        <a href="{{ route('platillos.index') }}" class="btn btn-primary shadow-sm fw-bold">
+            ⚙️ Administrar Menú
+        </a>
+    </div>
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
+
     <div class="row">
         @if($pedidos->count() > 0)
             @foreach($pedidos as $pedido)

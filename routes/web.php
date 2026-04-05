@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CocinaController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminPlatilloController;
 
 // 1. Redirigir la raíz (localhost:8000) directo al login
 Route::get('/', function () {
@@ -50,6 +51,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:cocinero')->group(function () {
         Route::get('/cocina', [CocinaController::class, 'index']);
         Route::post('/cocina/completar/{id}', [CocinaController::class, 'completar']);
+
+        Route::prefix('cocinero')->group(function () {
+            Route::resource('platillos', AdminPlatilloController::class);
+        });
     });
 });
 // ================================================================
