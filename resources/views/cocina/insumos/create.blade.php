@@ -20,8 +20,10 @@
                                 <select name="unidad_medida" class="form-select" required>
                                     <option value="Kg">Kilogramos (Kg)</option>
                                     <option value="Gramos">Gramos (g)</option>
-                                    <option value="Litros">Litros (L)</option>
-                                    <option value="Piezas">Piezas (Pzas)</option>
+                                    <option value="Cilindro">Cilindro (Gas)</option>
+                                    <option value="Paquete">Paquete</option>
+                                    <option value="Rollo">Rollo</option>
+                                    <option value="Piezas">Piezas (pza)</option>
                                 </select>
                             </div>
                             <div class="col-md-6 mb-3">

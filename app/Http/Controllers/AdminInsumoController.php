@@ -82,4 +82,50 @@ class AdminInsumoController extends Controller
 
         return redirect()->route('insumos.index')->with('success', '¡Compra registrada! El stock se ha actualizado.');
     }
+
+    public function resetStock($id)
+    {
+        $insumo = Insumo::findOrFail($id);
+        $insumo->stock_actual = 0;
+        $insumo->save();
+
+        // Opcional: Podríamos registrar esto como una "salida por ajuste" en el historial, 
+        // pero para no ensuciar los gastos, solo cambiamos el número directamente.
+
+        return redirect()->back()->with('success', "¡Stock de {$insumo->nombre} limpiado a 0!");
+    }
+
+    // --- FUNCIONES PARA EDITAR Y ELIMINAR ---
+
+    public function edit($id)
+    {
+        $insumo = Insumo::findOrFail($id);
+        return view('cocina.insumos.edit', compact('insumo'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'unidad_medida' => 'required|string',
+            'stock_minimo' => 'required|numeric|min:0'
+        ]);
+
+        $insumo = Insumo::findOrFail($id);
+        $insumo->update([
+            'nombre' => $request->nombre,
+            'unidad_medida' => $request->unidad_medida,
+            'stock_minimo' => $request->stock_minimo
+        ]);
+
+        return redirect()->route('insumos.index')->with('success', '¡Insumo actualizado correctamente!');
+    }
+
+    public function destroy($id)
+    {
+        $insumo = Insumo::findOrFail($id);
+        $insumo->delete();
+
+        return redirect()->route('insumos.index')->with('success', '¡Insumo eliminado por completo!');
+    }
 }

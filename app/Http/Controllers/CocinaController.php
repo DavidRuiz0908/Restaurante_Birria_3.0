@@ -34,8 +34,28 @@ class CocinaController extends Controller
 
             // Sumamos los gramos de todos los platos de esta comanda
             foreach ($pedido->items as $item) {
-                $gramosPorPlato = $item->platillo->gramos_estimados ?? 0;
-                $totalGramosADescontar += ($gramosPorPlato * $item->cantidad);
+                $platillo = $item->platillo;
+
+                // Si es un platillo de "Precio Abierto" (Venta por peso/dinero)
+                if ($platillo->tipo_de_precio === 'abierto' && $platillo->gramos_estimados == 0) {
+                    
+                    // Aseguramos que solo aplique si el nombre lleva la palabra "Carne" o "Birria"
+                    if (stripos($platillo->nombre, 'carne') !== false || stripos($platillo->nombre, 'birria') !== false) {
+                        
+                        // REGLA DE TRES: (Dinero cobrado / 450 el Kg) * 1000 gramos
+                        $precioCobrado = $item->subtotal; 
+                        
+                        // Como el subtotal ya es el dinero total, calculamos los gramos directos de esa venta
+                        $gramosDeEstaFila = ($precioCobrado / 450) * 1000;
+                        $totalGramosADescontar += $gramosDeEstaFila;
+                    }
+                } 
+                // Si es un platillo normal de precio fijo (Tacos, Tortas, Platos)
+                else {
+                    $gramosPorPlato = $platillo->gramos_estimados ?? 0;
+                    // Aquí sí multiplicamos por la cantidad (Ej. 3 tacos x 45 gramos)
+                    $totalGramosADescontar += ($gramosPorPlato * $item->cantidad);
+                }
             }
 
             // Si el pedido tenía platillos que llevan carne...
@@ -61,7 +81,7 @@ class CocinaController extends Controller
             }
         }
 
-        // 3. Finalmente, marcamos el pedido como completado (ajusta esto si tu columna se llama diferente)
+        // 3. Finalmente, marcamos el pedido como completado
         $pedido->estado = 'listo'; 
         $pedido->save();
 

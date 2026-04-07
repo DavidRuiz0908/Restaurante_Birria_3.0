@@ -25,6 +25,7 @@
                             <th>Stock Actual</th>
                             <th>Unidad</th>
                             <th>Estado</th>
+                            <th>Acciones</th> </tr>
                         </tr>
                     </thead>
                     <tbody>
@@ -41,6 +42,24 @@
                                     @else
                                         <span class="badge bg-success">Bien</span>
                                     @endif
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        @if($insumo->stock_actual > 0)
+                                            <form action="{{ route('insumos.reset', $insumo->id) }}" method="POST" onsubmit="return confirm('¿Seguro que quieres poner el stock a 0?');">
+                                                @csrf
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Limpiar">🧹</button>
+                                            </form>
+                                        @endif
+                                        
+                                        <a href="{{ route('insumos.edit', $insumo->id) }}" class="btn btn-sm btn-outline-primary" title="Editar">✏️</a>
+                                        
+                                        <form action="{{ route('insumos.destroy', $insumo->id) }}" method="POST" onsubmit="return confirm('¿Peligro: Seguro que quieres eliminar este insumo por completo?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar">🗑️</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

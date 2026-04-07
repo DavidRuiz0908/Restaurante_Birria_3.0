@@ -56,10 +56,12 @@
                                     @endif
                                 </td>
                                 <td class="text-end">
+                                    <a href="{{ route('platillos.edit', $platillo->id) }}" class="btn btn-sm btn-outline-primary me-1">Editar ✏️</a>
+                                    
                                     <form action="{{ route('platillos.destroy', $platillo->id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar este platillo?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar 🗑️</button>
                                     </form>
                                 </td>
                             </tr>

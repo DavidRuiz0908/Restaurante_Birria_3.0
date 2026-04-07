@@ -63,7 +63,7 @@ Route::middleware('auth')->group(function () {
             Route::resource('platillos', AdminPlatilloController::class);
             Route::get('/insumos/comprar', [AdminInsumoController::class, 'comprar'])->name('insumos.comprar');
             Route::post('/insumos/comprar', [AdminInsumoController::class, 'guardarCompra'])->name('insumos.guardarCompra');
-            Route::resource('insumos', AdminInsumoController::class);
+            Route::post('/insumos/{id}/reset', [AdminInsumoController::class, 'resetStock'])->name('insumos.reset');
             Route::resource('insumos', AdminInsumoController::class); // <-- ¡Línea nueva!
         });
     });
