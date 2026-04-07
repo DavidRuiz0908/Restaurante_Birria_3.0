@@ -27,6 +27,7 @@ class AdminPlatilloController extends Controller
             'categoria_id' => 'required|exists:categorias,id',
             'tipo_de_precio' => 'required|in:fijo,abierto',
             'precio' => 'nullable|numeric|min:0',
+            'gramos_estimados' => 'nullable|numeric|min:0',
             'descripcion' => 'nullable|string'
         ]);
 
@@ -35,6 +36,7 @@ class AdminPlatilloController extends Controller
             'descripcion' => $request->descripcion,
             'precio' => $request->precio ?? 0, 
             'tipo_de_precio' => $request->tipo_de_precio,
+            'gramos_estimados' => $request->gramos_estimados ?? 0,
             'categoria_id' => $request->categoria_id,
             'disponible' => true
         ]);

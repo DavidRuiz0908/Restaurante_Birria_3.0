@@ -45,6 +45,14 @@
                             <input type="number" name="precio" class="form-control" step="0.50" min="0" placeholder="0.00">
                         </div>
 
+                        <div class="mb-4">
+                            <label class="form-label text-danger fw-bold">Gramos de Carne Estimados (Control de Inventario)</label>
+                            <div class="input-group">
+                                <input type="number" name="gramos_estimados" class="form-control border-danger" step="0.01" min="0" placeholder="Ej. 115 para plato chico">
+                                <span class="input-group-text bg-danger text-white">g</span>
+                            </div>
+                            <small class="text-muted">¿Cuántos gramos de carne lleva este plato en promedio? Déjalo en 0 si es bebida o no lleva carne.</small>
+                        </div>
                         <div class="d-flex justify-content-between">
                             <a href="{{ route('platillos.index') }}" class="btn btn-secondary">Cancelar</a>
                             <button type="submit" class="btn btn-success">Guardar Platillo</button>

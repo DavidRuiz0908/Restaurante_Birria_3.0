@@ -5,6 +5,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CocinaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminPlatilloController;
+use App\Http\Controllers\AdminInsumoController;
 
 // 1. Redirigir la raíz (localhost:8000) directo al login
 Route::get('/', function () {
@@ -54,6 +55,16 @@ Route::middleware('auth')->group(function () {
 
         Route::prefix('cocinero')->group(function () {
             Route::resource('platillos', AdminPlatilloController::class);
+        });
+        Route::get('/cocina', [CocinaController::class, 'index']);
+        Route::post('/cocina/completar/{id}', [CocinaController::class, 'completar']);
+
+        Route::prefix('cocinero')->group(function () {
+            Route::resource('platillos', AdminPlatilloController::class);
+            Route::get('/insumos/comprar', [AdminInsumoController::class, 'comprar'])->name('insumos.comprar');
+            Route::post('/insumos/comprar', [AdminInsumoController::class, 'guardarCompra'])->name('insumos.guardarCompra');
+            Route::resource('insumos', AdminInsumoController::class);
+            Route::resource('insumos', AdminInsumoController::class); // <-- ¡Línea nueva!
         });
     });
 });

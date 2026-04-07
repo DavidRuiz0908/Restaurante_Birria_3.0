@@ -14,6 +14,7 @@ return new class extends Migration
             $table->text('descripcion')->nullable();
             $table->decimal('precio', 8, 2)->default(0);
             $table->enum('tipo_de_precio', ['fijo', 'abierto'])->default('fijo');
+            $table->decimal('gramos_estimados', 8, 2)->default(0);
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
             $table->boolean('disponible')->default(true);
             $table->timestamps();

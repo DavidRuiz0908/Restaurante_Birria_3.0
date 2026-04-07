@@ -4,10 +4,17 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="text-danger fw-bold mb-0">🔥 Comandas Pendientes 🔥</h1>
         
-        <a href="{{ route('platillos.index') }}" class="btn btn-primary shadow-sm fw-bold">
-            ⚙️ Administrar Menú
-        </a>
+        <div>
+            <a href="{{ route('insumos.index') }}" class="btn btn-warning shadow-sm fw-bold me-2">
+                📦 Inventario
+            </a>
+
+            <a href="{{ route('platillos.index') }}" class="btn btn-primary shadow-sm fw-bold">
+                ⚙️ Administrar Menú
+            </a>
+        </div>
     </div>
+
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
